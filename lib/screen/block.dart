@@ -23,7 +23,7 @@ class Block extends StatelessWidget {
           const SizedBox(height: 10),
           Text(title),
           const SizedBox(height: 10),
-          Text("HAHAHAHAHAHA"),
+          const Text("HAHAHAHAHAHA"),
         ],
       ),
     );
