@@ -1,7 +1,13 @@
 import 'package:flutter/material.dart';
 
 class Block extends StatelessWidget {
-  const Block(this.title, this.image, {super.key, required this.colour, this.number = 0});
+  const Block(
+    this.title, 
+    this.image, {
+      super.key, 
+      required this.colour, 
+      this.number = 0
+    });
 
   final String title;
   final String image;
@@ -23,7 +29,7 @@ class Block extends StatelessWidget {
           const SizedBox(height: 10),
           Text(title),
           const SizedBox(height: 10),
-          const Text("HAHAHAHAHAHA"),
+          Text('$number'),
         ],
       ),
     );

@@ -1,16 +1,16 @@
 import "package:flutter/material.dart";
-import 'package:ssw3401lab/screen/block.dart';
+import 'package:ssw3401lab/component/block.dart';
+import 'package:ssw3401lab/component/mod_selector.dart';
 
 class HomePage extends StatelessWidget {
   final bool isDarkMode;
   final Function() onToggleTheme;
+
   const HomePage({
     super.key, 
     required this.isDarkMode, 
     required this.onToggleTheme
   });
-
-  
 
 //Declaring a function
   void doSomething() {
@@ -29,13 +29,13 @@ class HomePage extends StatelessWidget {
           title: const Text("Profile"),
           actions: [
             IconButton(
-            icon: Icon(isDarkMode ? Icons.dark_mode : Icons.light_mode),
+            icon: Icon(isDarkMode ? Icons.light_mode : Icons.dark_mode),
             onPressed: onToggleTheme,
             ),
           ],
         ),
         // 主页面布局：可滚动并居中内容
-        body: Center(
+        body: SingleChildScrollView(
           child: Column(
             children: [
               const SizedBox(height: 20),
@@ -74,6 +74,11 @@ class HomePage extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 40),
+
+              const ModSelector(),
+
+              const SizedBox(height: 40),
+
               const Padding(
                 padding: EdgeInsets.symmetric(horizontal: 20),
                 child: Row(

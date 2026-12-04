@@ -33,7 +33,7 @@ class _MyAppState extends State<MyApp> {
       darkTheme: ThemeData.dark(),
       themeMode: _themeMode,
       home: HomePage(
-        isDarkMode: _themeMode == ThemeMode.light,
+        isDarkMode: _themeMode == ThemeMode.dark,
         onToggleTheme: _toggleTheme,  
       ),
     );
