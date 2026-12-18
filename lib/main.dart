@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:ssw3401lab/screen/home.dart';
+import 'package:ssw3401lab/screen/settings.dart';
 
 void main() {
   runApp(const MyApp());
@@ -14,6 +15,7 @@ class MyApp extends StatefulWidget {
 
 class _MyAppState extends State<MyApp> {
   ThemeMode _themeMode = ThemeMode.light;
+  int _selectedIndex = 0;
 
   void _toggleTheme() {
     setState(() {
@@ -25,6 +27,25 @@ class _MyAppState extends State<MyApp> {
     });
   }
 
+  //keeping track of the index
+  void _onNavigationTapped(int index) {
+    setState(() {
+      _selectedIndex = index;
+    });
+  }
+
+  //private widget for BottomNavigationBar
+  BottomNavigationBar _bottomNavigationBar() {
+    return BottomNavigationBar(
+      currentIndex: _selectedIndex,
+      onTap: _onNavigationTapped,
+      items: const [
+        BottomNavigationBarItem(icon: Icon(Icons.home), label: "Home"),
+        BottomNavigationBarItem(icon: Icon(Icons.star), label: "Settings"),
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
@@ -32,9 +53,14 @@ class _MyAppState extends State<MyApp> {
       theme: ThemeData.light(),
       darkTheme: ThemeData.dark(),
       themeMode: _themeMode,
-      home: HomePage(
+      home: _selectedIndex == 0
+      ? HomePage(
+        someBar: _bottomNavigationBar(),
         isDarkMode: _themeMode == ThemeMode.dark,
         onToggleTheme: _toggleTheme,  
+      )
+      :SettingScreen(
+        BottomNavigationBar: _bottomNavigationBar(),
       ),
     );
   }

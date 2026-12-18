@@ -4,12 +4,14 @@ import 'package:ssw3401lab/component/mod_selector.dart';
 
 class HomePage extends StatelessWidget {
   final bool isDarkMode;
-  final Function() onToggleTheme;
+  final void Function() onToggleTheme;
+  final Widget someBar;
 
   const HomePage({
     super.key, 
     required this.isDarkMode, 
-    required this.onToggleTheme
+    required this.onToggleTheme,
+    required this.someBar,
   });
 
 //Declaring a function
@@ -111,6 +113,7 @@ class HomePage extends StatelessWidget {
             ],
           ),
         ),
+        bottomNavigationBar: someBar,
     );
   }
 }
